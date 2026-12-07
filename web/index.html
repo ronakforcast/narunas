@@ -1,23 +1,116 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.gdeltproject.org https://proxy.cors.dev https://ec.europa.eu; object-src 'none'; base-uri 'self'; form-action 'none'"
-    />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>Trade Flow Explorer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>narunas.io — under maintenance</title>
+<meta name="description" content="narunas.io is temporarily down for maintenance due to Lithuanian weather. Coming soon.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070b'/%3E%3Cpath d='M16 5c-4 6-7 9.5-7 13a7 7 0 0 0 14 0c0-3.5-3-7-7-13z' fill='%23ff8c00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05070b; --panel:#0b0f16; --line:#1c2733;
+    --amber:#ff8c00; --text:#d8e2ec; --dim:#7a8a9a;
+  }
+  *{margin:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    display:grid;place-items:center;padding:24px;
+    background:var(--bg);color:var(--text);
+    font-family:'Rajdhani',system-ui,sans-serif;
+    overflow:hidden;
+  }
+  /* Lithuanian weather */
+  .rain{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .drop{
+    position:absolute;top:-12vh;width:1px;height:14vh;
+    background:linear-gradient(to bottom,transparent,#2a4a66 70%,#3d6c94);
+    animation:fall linear infinite;opacity:.5;
+  }
+  @keyframes fall{to{transform:translateY(125vh)}}
+  .card{
+    position:relative;z-index:1;
+    max-width:560px;width:100%;
+    padding:56px 48px 40px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    box-shadow:0 24px 80px rgba(0,0,0,.6);
+  }
+  /* HUD corner brackets */
+  .card::before,.card::after,.b::before,.b::after{
+    content:"";position:absolute;width:18px;height:18px;
+    border:2px solid var(--amber);
+  }
+  .card::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+  .card::after{top:-2px;right:-2px;border-left:0;border-bottom:0}
+  .b::before{bottom:-2px;left:-2px;border-right:0;border-top:0}
+  .b::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+  .status{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;
+    letter-spacing:.22em;color:var(--amber);text-transform:uppercase;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);
+    box-shadow:0 0 10px var(--amber);animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{
+    margin:22px 0 6px;font-size:clamp(40px,7vw,60px);
+    font-weight:700;line-height:1;letter-spacing:.04em;text-transform:uppercase;
+  }
+  .reason{
+    font-size:19px;font-weight:500;color:var(--text);
+  }
+  .reason b{color:var(--amber);font-weight:600}
+  .sub{
+    margin-top:10px;color:var(--dim);font-size:15px;font-weight:500;
+  }
+  .divider{margin:28px 0 18px;border:0;border-top:1px solid var(--line)}
+  .foot{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);
+    letter-spacing:.12em;
+  }
+  .foot .site{color:var(--amber)}
+  @media (max-width:520px){
+    .card{padding:40px 28px 30px}
+    .foot{flex-direction:column;gap:8px;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+  <div class="rain" id="rain"></div>
+  <main class="card">
+    <span class="b"></span>
+    <div class="status"><span class="dot"></span>under maintenance</div>
+    <h1>Coming&nbsp;Soon</h1>
+    <p class="reason">Temporarily down for maintenance due to <b>Lithuanian weather</b>.</p>
+    <p class="sub">It is raining in Vilnius. It is always raining in Vilnius.</p>
+    <hr class="divider">
+    <div class="foot">
+      <span class="site">narunas.io</span>
+      <span id="utc"></span>
+    </div>
+  </main>
+  <script>
+    // rain, and a clock — both endlessly
+    (function(){
+      var rain=document.getElementById('rain');
+      for(var i=0;i<70;i++){
+        var d=document.createElement('span');
+        d.className='drop';
+        d.style.left=(Math.random()*100)+'vw';
+        d.style.animationDuration=(0.55+Math.random()*0.5)+'s';
+        d.style.animationDelay=(-Math.random()*2)+'s';
+        d.style.opacity=(0.25+Math.random()*0.45).toFixed(2);
+        rain.appendChild(d);
+      }
+      var utc=document.getElementById('utc');
+      function tick(){utc.textContent=new Date().toISOString().slice(0,19).replace('T',' ')+' UTC';}
+      tick();setInterval(tick,1000);
+    })();
+  </script>
+</body>
 </html>

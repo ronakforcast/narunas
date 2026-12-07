@@ -13,10 +13,16 @@ countries — our differentiator, nobody else ships this in a public UI),
 and **product-level intelligence** (search, growth, unit prices, top
 importers/exporters per product).
 
-**Live site: https://narunas.io** — deployed from GitHub repo
-`ronakforcast/narunas` (GitHub Pages, auto-deploys on push to `main`,
-~1 min). Note: that repo is a *fork*; push goes to `origin`
-(ronakforcast), not upstream.
+**Live site: https://narunas.io** — currently in **MAINTENANCE MODE**: the deploy
+repo's `web/` contains only a single static maintenance page ("coming soon /
+under maintenance due Lithuanian weather") + `CNAME`, and the Pages workflow
+serves `web/` directly with no build. The full app is NOT lost — it lives in
+this workdir AND in the deploy repo's git history (last app commit: `98bb721`).
+
+**To restore the full app**: `git revert <maintenance-commit>` in the deploy
+repo, or `git checkout 98bb721 -- web/ .github/workflows/deploy.yml`, then
+commit and push. The workdir `web/` never changed — it is still the source of
+truth for the app.
 
 ## Repo layout — two repos, one truth
 
